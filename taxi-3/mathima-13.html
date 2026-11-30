@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Αποστολή: Ασφαλής στο Διαδίκτυο</title>
+<style>
+:root{--ink:#18324b;--blue:#245b8f;--pale:#eef6fc;--green:#24734d;--red:#a63d3d;--gold:#f3c969;--line:#cbd9e6}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fa;color:var(--ink);font-family:Arial,Helvetica,sans-serif;font-size:18px;line-height:1.45}
+header{background:#173f65;color:white;padding:25px 18px;text-align:center}
+header h1{font-size:clamp(1.55rem,4vw,2.25rem);margin:0 0 7px}
+header p{margin:0;font-size:1rem}
+main{max-width:920px;margin:22px auto;padding:0 14px 40px}
+.progress{background:white;border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:18px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;font-weight:bold}
+.track{height:10px;background:#e4edf5;border-radius:20px;margin-top:9px;overflow:hidden}
+.track span{display:block;height:100%;width:0;background:#38835f;transition:width .25s}
+section.task{background:white;border:1px solid var(--line);border-radius:17px;padding:20px;margin:18px 0;box-shadow:0 3px 12px #18324b0a}
+h2{font-size:1.35rem;margin:0 0 8px;color:#17466f}
+.hint{margin:0 0 16px;color:#40586d}
+.tag{display:inline-block;background:#e8f1f8;color:#17466f;border-radius:20px;padding:3px 10px;font-size:.82rem;font-weight:bold;margin-bottom:9px}
+button,select,input{font:inherit}
+button{border:2px solid #245b8f;background:#fff;color:#17466f;border-radius:10px;padding:10px 15px;cursor:pointer;font-weight:bold}
+button:hover{background:#eef6fc}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e0a92e;outline-offset:3px}
+button.primary{background:#245b8f;color:white}
+button.primary:hover{background:#17466f}
+button:disabled{opacity:.55;cursor:not-allowed}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.picture-card{border:2px solid var(--line);border-radius:13px;padding:10px;text-align:center;background:#fbfdff}
+.picture-card svg{width:100%;height:100px;display:block;margin:auto}
+.picture-card strong{display:block;margin:4px 0 8px}
+.picture-card select{width:100%;padding:8px;border:1px solid #9db2c5;border-radius:8px;background:white}
+.feedback{min-height:28px;margin:12px 0 0;font-weight:bold}
+.good{color:var(--green)}.bad{color:var(--red)}
+.choice-row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.pw-card{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fbfdff;min-width:190px;flex:1}
+.pw-card code{display:block;font-size:1.1rem;font-weight:bold;letter-spacing:.5px;margin-bottom:10px;overflow-wrap:anywhere}
+.pw-card button{width:100%}
+label{display:block;font-weight:bold;margin:10px 0 6px}
+input[type=password],input[type=text]{width:100%;padding:12px;border:2px solid #9db2c5;border-radius:10px;background:white}
+.small{font-size:.9rem;color:#52687a}
+.criteria{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:13px 0}
+.criterion{padding:9px 10px;background:#f1f6fa;border-radius:9px;display:flex;gap:8px;align-items:flex-start}
+.criterion input{width:20px;height:20px;flex:0 0 auto;margin-top:3px}
+.score{font-size:1.1rem;font-weight:bold;margin-top:10px}
+.pair-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pair{border:2px solid var(--line);border-radius:11px;padding:12px;background:#fbfdff;text-align:center}
+.pair select{width:100%;padding:9px;border-radius:8px;border:1px solid #9db2c5;margin-top:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.word{background:#e8f1f8;border-radius:8px;padding:7px 12px;font-weight:bold}
+.fill-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:13px 0}
+.fill-row select{padding:8px;border:1px solid #9db2c5;border-radius:8px;max-width:190px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+footer{text-align:center;color:#5a6e7e;font-size:.9rem;padding:10px}
+@media(max-width:650px){.grid3,.pair-grid{grid-template-columns:1fr}.criteria{grid-template-columns:1fr}.picture-card svg{height:85px}section.task{padding:16px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Αποστολή: Ασφαλής στο Διαδίκτυο</h1>
+<p>Μαθαίνω να προστατεύω τον υπολογιστή και τους λογαριασμούς μου.</p>
+</header>
+<main>
+<div class="progress" aria-label="Πρόοδος ασκήσεων">
+ <div class="progress-top"><span>Η πρόοδός μου</span><span id="progressText">0 από 5</span></div>
+ <div class="track"><span id="progressBar"></span></div>
+</div>
+
+<section class="task" id="task1">
+<span class="tag">1 · Εύκολο</span>
+<h2>Ταίριαξε τις εικόνες</h2>
+<p class="hint">Διάλεξε τη σωστή λέξη για κάθε εικόνα.</p>
+<div class="grid3">
+ <div class="picture-card">
+  <svg viewBox="0 0 140 100" role="img" aria-label="Μικρόβιο υπολογιστή"><g fill="#e58b8b" stroke="#923f4a" stroke-width="3"><path d="M70 18 L78 5 M45 27 L34 16 M95 29 L108 18 M36 55 L19 55 M104 56 L121 56 M48 79 L38 91 M91 79 L103 91"/><circle cx="70" cy="53" r="31"/></g><g fill="white"><circle cx="59" cy="47" r="5"/><circle cx="81" cy="47" r="5"/></g><path d="M58 64 Q70 74 82 64" fill="none" stroke="#71313a" stroke-width="3"/></svg>
+  <strong>Εικόνα 1</strong>
+  <select aria-label="Λέξη για την εικόνα 1" data-answer="Ιός"><option value="">Διάλεξε…</option><option>Ιός</option><option>Ασπίδα προστασίας</option><option>Συνθηματικό</option></select>
+ </div>
+ <div class="picture-card">
+  <svg viewBox="0 0 140 100" role="img" aria-label="Ασπίδα προστασίας"><path d="M70 8 L112 23 V50 Q108 78 70 93 Q32 78 28 50 V23Z" fill="#78b8a0" stroke="#23664d" stroke-width="4"/><path d="M48 51 L64 66 L94 35" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <strong>Εικόνα 2</strong>
+  <select aria-label="Λέξη για την εικόνα 2" data-answer="Ασπίδα προστασίας"><option value="">Διάλεξε…</option><option>Ιός</option><option>Ασπίδα προστασίας</option><option>Συνθηματικό</option></select>
+ </div>
+ <div class="picture-card">
+  <svg viewBox="0 0 140 100" role="img" aria-label="Κλειδί"><circle cx="43" cy="42" r="23" fill="none" stroke="#c28a24" stroke-width="10"/><path d="M61 58 L111 86 L122 74 L110 63 L119 54 L106 43 L96 53 L72 40" fill="#e9bd5c" stroke="#94641b" stroke-width="4" stroke-linejoin="round"/></svg>
+  <strong>Εικόνα 3</strong>
+  <select aria-label="Λέξη για την εικόνα 3" data-answer="Συνθηματικό"><option value="">Διάλεξε…</option><option>Ιός</option><option>Ασπίδα προστασίας</option><option>Συνθηματικό</option></select>
+ </div>
+</div>
+<div class="actions"><button class="primary" onclick="checkMatching()">Έλεγχος</button></div>
+<p class="feedback" id="matchFeedback" aria-live="polite"></p>
+</section>
+
+<section class="task" id="task2">
+<span class="tag">2 · Εύκολο</span>
+<h2>Ισχυρό ή αδύναμο;</h2>
+<p class="hint">Κοίταξε κάθε συνθηματικό. Διάλεξε.</p>
+<div class="choice-row">
+ <div class="pw-card"><code>kitty123456</code><button onclick="judge(this,'weak')">Αδύναμο</button> <button onclick="judge(this,'strong')">Ισχυρό</button><p class="feedback"></p></div>
+ <div class="pw-card"><code>Tm5!vR8#wq</code><button onclick="judge(this,'weak')">Αδύναμο</button> <button onclick="judge(this,'strong')">Ισχυρό</button><p class="feedback"></p></div>
+ <div class="pw-card"><code>12345678</code><button onclick="judge(this,'weak')">Αδύναμο</button> <button onclick="judge(this,'strong')">Ισχυρό</button><p class="feedback"></p></div>
+ <div class="pw-card"><code>Helio9!M</code><button onclick="judge(this,'weak')">Αδύναμο</button> <button onclick="judge(this,'strong')">Ισχυρό</button><p class="feedback"></p></div>
+</div>
+<p class="small">Θυμήσου: μεγάλο συνθηματικό με γράμματα, αριθμούς και σύμβολα είναι πιο ασφαλές.</p>
+</section>
+
+<section class="task" id="task3">
+<span class="tag">3 · Μέτριο</span>
+<h2>Φτιάξε ένα φανταστικό συνθηματικό</h2>
+<p class="hint">Μην γράψεις το αληθινό σου συνθηματικό. Γράψε ένα φανταστικό!</p>
+<label for="password">Το φανταστικό μου συνθηματικό</label>
+<input id="password" type="text" autocomplete="off" placeholder="Γράψε εδώ…" maxlength="40">
+<div class="criteria">
+ <label class="criterion"><input type="checkbox" id="safePersonal"> Δεν έχει όνομα ή γενέθλια.</label>
+ <label class="criterion"><input type="checkbox" id="safeUnique"> Δεν το χρησιμοποιώ αλλού.</label>
+ <label class="criterion"><input type="checkbox" id="safeFresh"> Θα το αλλάζω κάθε 3–6 μήνες.</label>
+</div>
+<p class="small">Τα δύο πρώτα κριτήρια ελέγχονται αυτόματα. Για τα άλλα τρία, βάλε το τικ αν ισχύουν.</p>
+<div class="actions"><button class="primary" onclick="checkPassword()">Έλεγχος συνθηματικού</button></div>
+<p class="score" id="passwordScore" aria-live="polite">0 από 5 κριτήρια</p>
+<ul id="passwordDetails"></ul>
+</section>
+
+<section class="task" id="task4">
+<span class="tag">4 · Πιο δύσκολο</span>
+<h2>Ταίριαξε τις έννοιες</h2>
+<p class="hint">Διάλεξε τι σημαίνει κάθε λέξη.</p>
+<div class="pair-grid">
+ <div class="pair"><strong>Ιός</strong><select data-answer="Πρόγραμμα που μπορεί να κάνει ζημιά"><option value="">Διάλεξε…</option><option>Μυστικό κλειδί</option><option>Πρόγραμμα που μπορεί να κάνει ζημιά</option><option>Πρόγραμμα που προστατεύει</option></select></div>
+ <div class="pair"><strong>Λογισμικό προστασίας</strong><select data-answer="Πρόγραμμα που προστατεύει"><option value="">Διάλεξε…</option><option>Μυστικό κλειδί</option><option>Πρόγραμμα που μπορεί να κάνει ζημιά</option><option>Πρόγραμμα που προστατεύει</option></select></div>
+ <div class="pair"><strong>Συνθηματικό</strong><select data-answer="Μυστικό κλειδί"><option value="">Διάλεξε…</option><option>Μυστικό κλειδί</option><option>Πρόγραμμα που μπορεί να κάνει ζημιά</option><option>Πρόγραμμα που προστατεύει</option></select></div>
+</div>
+<div class="actions"><button class="primary" onclick="checkConcepts()">Έλεγχος</button></div>
+<p class="feedback" id="conceptFeedback" aria-live="polite"></p>
+</section>
+
+<section class="task" id="task5">
+<span class="tag">5 · Πρόκληση</span>
+<h2>Συμπλήρωσε τα κενά</h2>
+<p class="hint">Διάλεξε τη σωστή λέξη.</p>
+<div class="wordbank"><span class="word">ιός</span><span class="word">ασπίδα</span><span class="word">συνθηματικό</span><span class="word">ενημερώνουμε</span></div>
+<div class="fill-row">1. Ένας <select data-answer="ιός"><option value="">…</option><option>ιός</option><option>ασπίδα</option><option>συνθηματικό</option><option>ενημερώνουμε</option></select> μπορεί να κάνει ζημιά.</div>
+<div class="fill-row">2. Το πρόγραμμα προστασίας είναι σαν <select data-answer="ασπίδα"><option value="">…</option><option>ιός</option><option>ασπίδα</option><option>συνθηματικό</option><option>ενημερώνουμε</option></select>.</div>
+<div class="fill-row">3. Το <select data-answer="συνθηματικό"><option value="">…</option><option>ιός</option><option>ασπίδα</option><option>συνθηματικό</option><option>ενημερώνουμε</option></select> είναι μυστικό κλειδί.</div>
+<div class="fill-row">4. Συχνά <select data-answer="ενημερώνουμε"><option value="">…</option><option>ιός</option><option>ασπίδα</option><option>συνθηματικό</option><option>ενημερώνουμε</option></select> το πρόγραμμα προστασίας.</div>
+<div class="actions"><button class="primary" onclick="checkFill()">Έλεγχος</button></div>
+<p class="feedback" id="fillFeedback" aria-live="polite"></p>
+</section>
+
+<section class="task" style="text-align:center">
+<h2>Μπράβο για την προσπάθεια!</h2>
+<p>Κρατώ μυστικό το συνθηματικό μου και προστατεύω τον υπολογιστή μου.</p>
+<button onclick="window.print()">Εκτύπωση ασκήσεων</button>
+</section>
+</main>
+<footer>Μαθαίνω με ασφάλεια · Γ΄ Τάξη</footer>
+<script>
+const completed = new Set();
+function mark(n){completed.add(n);document.getElementById('progressText').textContent=completed.size+' από 5';document.getElementById('progressBar').style.width=(completed.size/5*100)+'%';}
+function checkMatching(){
+ const els=[...document.querySelectorAll('#task1 select')];let score=0;
+ els.forEach(e=>{e.style.borderColor=e.value===e.dataset.answer?'#24734d':'#a63d3d';if(e.value===e.dataset.answer)score++;});
+ const f=document.getElementById('matchFeedback');f.textContent=score===3?'Μπράβο! Όλα σωστά.':`Σωστά: ${score} από 3. Δοκίμασε ξανά.`;f.className='feedback '+(score===3?'good':'bad');if(score===3)mark(1);
+}
+function judge(btn,choice){
+ const card=btn.closest('.pw-card');const right=card.querySelector('code').textContent==='Tm5!vR8#wq'||card.querySelector('code').textContent==='Helio9!M'?'strong':'weak';
+ const f=card.querySelector('.feedback');const ok=choice===right;
+ f.textContent=ok?'Σωστά!':'Ξανασκέψου το.';f.className='feedback '+(ok?'good':'bad');
+ card.dataset.done=ok?'yes':'no';const cards=[...document.querySelectorAll('#task2 .pw-card')];if(cards.every(c=>c.dataset.done==='yes'))mark(2);
+}
+function checkPassword(){
+ const p=document.getElementById('password').value;
+ const tests=[
+  {ok:p.length>=8,label:'Έχει τουλάχιστον 8 χαρακτήρες.'},
+  {ok:/[A-ZΑ-Ω]/.test(p)&&/[a-zα-ω]/.test(p)&&/[0-9]/.test(p)&&/[^A-Za-zΑ-Ωα-ω0-9]/.test(p),label:'Έχει κεφαλαία, πεζά, αριθμό και σύμβολο.'},
+  {ok:document.getElementById('safePersonal').checked,label:'Δεν έχει όνομα ή γενέθλια (το δηλώνεις εσύ).'},
+  {ok:document.getElementById('safeUnique').checked,label:'Είναι διαφορετικό από τα άλλα (το δηλώνεις εσύ).'},
+  {ok:document.getElementById('safeFresh').checked,label:'Θα το αλλάζεις κάθε 3–6 μήνες (το δηλώνεις εσύ).'}
+ ];
+ const count=tests.filter(t=>t.ok).length;
+ document.getElementById('passwordScore').textContent=`Πέτυχες ${count} από 5 κριτήρια!`;
+ document.getElementById('passwordDetails').innerHTML=tests.map(t=>`<li class="${t.ok?'good':'bad'}">${t.ok?'✓':'○'} ${t.label}</li>`).join('');
+ if(count===5)mark(3);
+}
+function checkConcepts(){
+ const els=[...document.querySelectorAll('#task4 select')];let score=0;
+ els.forEach(e=>{e.style.borderColor=e.value===e.dataset.answer?'#24734d':'#a63d3d';if(e.value===e.dataset.answer)score++;});
+ const f=document.getElementById('conceptFeedback');f.textContent=score===3?'Τέλεια! Ταίριαξες όλες τις έννοιες.':`Σωστά: ${score} από 3. Προσπάθησε ξανά.`;f.className='feedback '+(score===3?'good':'bad');if(score===3)mark(4);
+}
+function checkFill(){
+ const els=[...document.querySelectorAll('#task5 select')];let score=0;
+ els.forEach(e=>{e.style.borderColor=e.value===e.dataset.answer?'#24734d':'#a63d3d';if(e.value===e.dataset.answer)score++;});
+ const f=document.getElementById('fillFeedback');f.textContent=score===4?'Μπράβο! Συμπλήρωσες όλες τις προτάσεις.':`Σωστά: ${score} από 4. Δοκίμασε ξανά.`;f.className='feedback '+(score===4?'good':'bad');if(score===4)mark(5);
+}
+</script>
+</body>
+</html>
