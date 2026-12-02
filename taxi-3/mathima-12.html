@@ -80,6 +80,820 @@ footer{text-align:center;color:var(--muted);padding:18px}
   </div>
 </section>
 
+  
+<style>
+/* ΝΕΑ ΔΡΑΣΤΗΡΙΟΤΗΤΑ: ΔΗΜΙΟΥΡΓΩ ΤΟ ΔΙΚΟ ΜΟΥ ΔΙΚΤΥΟ */
+.network-builder {
+  background: #f8faff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px;
+}
+
+.network-instructions {
+  background: #eaf0ff;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.network-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 190px;
+  gap: 14px;
+  align-items: start;
+}
+
+.network-canvas {
+  position: relative;
+  min-height: 390px;
+  background: #eaf3e9;
+  border: 2px solid #b5cbb0;
+  border-radius: 14px;
+  padding: 15px;
+  overflow: hidden;
+}
+
+.network-canvas h3 {
+  text-align: center;
+  color: #315b3c;
+  margin: 0 0 12px;
+  position: relative;
+  z-index: 2;
+}
+
+.desk-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  position: relative;
+  z-index: 2;
+}
+
+.school-desk {
+  min-height: 125px;
+  background: #d8b58c;
+  border: 3px solid #a87c50;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  position: relative;
+  box-shadow: 0 4px 0 #9c714a;
+}
+
+.school-desk .desk-label {
+  font-size: .78rem;
+  color: #634326;
+  font-weight: 750;
+  margin-bottom: 5px;
+}
+
+.desk-drop {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  border: 2px dashed #956e4b;
+  border-radius: 8px;
+  background: #f4dfc4;
+  transition: .2s;
+}
+
+.desk-drop.over {
+  background: #d8eaff;
+  border-color: #3156a5;
+}
+
+.desk-drop .desk-hint {
+  font-size: .72rem;
+  color: #765a3c;
+  text-align: center;
+}
+
+.network-device {
+  background: white;
+  border: 2px solid #7691c8;
+  border-radius: 9px;
+  padding: 5px;
+  min-width: 57px;
+  cursor: grab;
+  text-align: center;
+  user-select: none;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 3;
+}
+
+.network-device .device-emoji {
+  display: block;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.network-device .device-title {
+  font-size: .67rem;
+  font-weight: 750;
+  display: block;
+}
+
+.network-device.selected {
+  border: 3px solid #e29b19;
+  background: #fff3cf;
+  box-shadow: 0 0 0 3px #f7d88a;
+}
+
+.network-device.dragging {
+  opacity: .4;
+}
+
+.network-palette {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.network-palette h3 {
+  color: var(--blue);
+  font-size: 1rem;
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+.palette-devices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.palette-device {
+  border: 1.5px solid #9eadd0;
+  background: #f4f6fb;
+  color: #2b447d;
+  border-radius: 10px;
+  padding: 8px 3px;
+  cursor: grab;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.palette-device:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.palette-device span {
+  display: block;
+  font-size: 1.8rem;
+}
+
+.palette-device small {
+  font-weight: 700;
+}
+
+.network-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.network-cable {
+  stroke: #3156a5;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 8 4;
+}
+
+.network-cable-dot {
+  fill: #3156a5;
+}
+
+.network-status {
+  text-align: center;
+  font-weight: 700;
+  color: var(--blue);
+  min-height: 30px;
+  margin: 12px 0 0;
+}
+
+.network-legend {
+  font-size: .85rem;
+  color: var(--muted);
+  margin-top: 10px;
+}
+
+.network-builder .actions {
+  margin-top: 12px;
+}
+
+@media(max-width:680px) {
+  .network-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .network-palette {
+    order: -1;
+  }
+
+  .palette-devices {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .network-canvas {
+    min-height: 390px;
+    padding: 9px;
+  }
+
+  .desk-grid {
+    gap: 10px 6px;
+  }
+
+  .school-desk {
+    min-height: 115px;
+    padding: 4px;
+  }
+
+  .network-device {
+    min-width: 45px;
+    padding: 3px;
+  }
+
+  .network-device .device-emoji {
+    font-size: 1.6rem;
+  }
+}
+</style>
+
+<section class="activity" id="a0">
+
+  <h2>
+    <span class="num">1</span>
+    Δημιούργησε το δικό σου δίκτυο!
+  </h2>
+
+  <p class="instruction">
+    Ώρα να γίνεις ένας μικρός τεχνικός δικτύων!
+  </p>
+
+  <div class="network-instructions">
+    <strong>🎯 Η αποστολή σου:</strong>
+    <ol>
+      <li>Πάρε τις ψηφιακές συσκευές από το πλαίσιο.</li>
+      <li>Τοποθέτησέ τες στα 6 θρανία της τάξης.</li>
+      <li>Δημιούργησε ένα δίκτυο συνδέοντας τις συσκευές με καλώδια.</li>
+      <li>Προσπάθησε να συνδέσεις τις συσκευές μεταξύ τους!</li>
+    </ol>
+    <strong>💡 Συμβουλή:</strong>
+    Πάτησε πρώτα την πρώτη συσκευή και μετά τη δεύτερη για να τις συνδέσεις.
+  </div>
+
+  <div class="network-builder">
+
+    <div class="network-workspace">
+
+      <!-- ΚΑΜΒΑΣ ΜΕ ΤΑ 6 ΘΡΑΝΙΑ -->
+      <div class="network-canvas" id="networkCanvas">
+
+        <h3>🏫 Η ψηφιακή μας τάξη</h3>
+
+        <svg class="network-svg" id="networkSvg"
+             aria-hidden="true">
+        </svg>
+
+        <div class="desk-grid">
+
+          <div class="school-desk">
+            <span class="desk-label">Θρανίο 1</span>
+            <div class="desk-drop" data-desk="1">
+              <span class="desk-hint">Τοποθέτησε συσκευή</span>
+            </div>
+          </div>
+
+          <div class="school-desk">
+            <span class="desk-label">Θρανίο 2</span>
+            <div class="desk-drop" data-desk="2">
+              <span class="desk-hint">Τοποθέτησε συσκευή</span>
+            </div>
+          </div>
+
+          <div class="school-desk">
+            <span class="desk-label">Θρανίο 3</span>
+            <div class="desk-drop" data-desk="3">
+              <span class="desk-hint">Τοποθέτησε συσκευή</span>
+            </div>
+          </div>
+
+          <div class="school-desk">
+            <span class="desk-label">Θρανίο 4</span>
+            <div class="desk-drop" data-desk="4">
+              <span class="desk-hint">Τοποθέτησε συσκευή</span>
+            </div>
+          </div>
+
+          <div class="school-desk">
+            <span class="desk-label">Θρανίο 5</span>
+            <div class="desk-drop" data-desk="5">
+              <span class="desk-hint">Τοποθέτησε συσκευή</span>
+            </div>
+          </div>
+
+          <div class="school-desk">
+            <span class="desk-label">Θρανίο 6</span>
+            <div class="desk-drop" data-desk="6">
+              <span class="desk-hint">Τοποθέτησε συσκευή</span>
+            </div>
+          </div>
+
+        </div>
+
+        <p class="network-legend">
+          🔌 Οι μπλε διακεκομμένες γραμμές είναι τα καλώδια του δικτύου.
+        </p>
+
+      </div>
+
+      <!-- ΠΛΑΙΣΙΟ ΣΥΣΚΕΥΩΝ -->
+      <div class="network-palette">
+
+        <h3>🧰 Συσκευές</h3>
+
+        <div class="palette-devices" id="networkPalette">
+
+          <button class="palette-device"
+                  draggable="true"
+                  data-type="pc">
+            <span>🖥️</span>
+            <small>PC</small>
+          </button>
+
+          <button class="palette-device"
+                  draggable="true"
+                  data-type="laptop">
+            <span>💻</span>
+            <small>Laptop</small>
+          </button>
+
+          <button class="palette-device"
+                  draggable="true"
+                  data-type="tablet">
+            <span>📲</span>
+            <small>Tablet</small>
+          </button>
+
+          <button class="palette-device"
+                  draggable="true"
+                  data-type="phone">
+            <span>📱</span>
+            <small>Κινητό</small>
+          </button>
+
+          <button class="palette-device"
+                  draggable="true"
+                  data-type="router">
+            <span>📡</span>
+            <small>Router</small>
+          </button>
+
+        </div>
+
+        <p class="network-legend">
+          Μπορείς να χρησιμοποιήσεις κάθε συσκευή μία φορά.
+        </p>
+
+      </div>
+
+    </div>
+
+    <p class="network-status" id="networkStatus" aria-live="polite">
+      Επίλεξε μια συσκευή από το πλαίσιο!
+    </p>
+
+    <div class="actions">
+
+      <button class="check" onclick="checkNetwork()">
+        Έλεγχος δικτύου
+      </button>
+
+      <button class="secondary" onclick="resetNetwork()">
+        Καθαρισμός
+      </button>
+
+      <button class="secondary" onclick="cancelNetworkConnection()">
+        Ακύρωση σύνδεσης
+      </button>
+
+    </div>
+
+    <p class="feedback" id="f-a0" aria-live="polite"></p>
+
+  </div>
+
+</section>
+
+<script>
+/* ==================================
+   ΛΕΙΤΟΥΡΓΙΕΣ ΝΕΑΣ ΔΡΑΣΤΗΡΙΟΤΗΤΑΣ
+   ================================== */
+
+(function() {
+
+  const canvas = document.getElementById('networkCanvas');
+  const svg = document.getElementById('networkSvg');
+  const palette = document.getElementById('networkPalette');
+  const status = document.getElementById('networkStatus');
+
+  const devices = {
+    pc:     { icon: '🖥️', name: 'PC' },
+    laptop: { icon: '💻', name: 'Laptop' },
+    tablet: { icon: '📲', name: 'Tablet' },
+    phone:  { icon: '📱', name: 'Κινητό' },
+    router: { icon: '📡', name: 'Router' }
+  };
+
+  let placedDevices = [];
+  let connections = [];
+  let selectedDevice = null;
+  let draggedType = null;
+  let nextId = 1;
+
+  function updatePalette() {
+    palette.querySelectorAll('.palette-device').forEach(button => {
+      button.disabled = placedDevices.some(
+        d => d.type === button.dataset.type
+      );
+    });
+  }
+
+  function showStatus(message) {
+    status.textContent = message;
+  }
+
+  function createDevice(type, desk) {
+
+    if (!devices[type]) return;
+
+    if (placedDevices.some(d => d.type === type)) {
+      showStatus('Έχεις ήδη τοποθετήσει αυτή τη συσκευή!');
+      return;
+    }
+
+    if (desk.querySelector('.network-device')) {
+      showStatus('Το θρανίο έχει ήδη μια συσκευή!');
+      return;
+    }
+
+    const id = 'net-device-' + nextId++;
+    const info = devices[type];
+
+    const element = document.createElement('button');
+    element.type = 'button';
+    element.className = 'network-device';
+    element.id = id;
+    element.dataset.type = type;
+    element.innerHTML =
+      '<span class="device-emoji">' + info.icon + '</span>' +
+      '<span class="device-title">' + info.name + '</span>';
+
+    element.setAttribute('aria-label', info.name);
+
+    desk.innerHTML = '';
+    desk.appendChild(element);
+
+    placedDevices.push({
+      id: id,
+      type: type,
+      element: element,
+      desk: desk
+    });
+
+    element.addEventListener('click', () => selectDevice(id));
+
+    updatePalette();
+    drawConnections();
+
+    showStatus(info.name + ' τοποθετήθηκε στο θρανίο!');
+  }
+
+  function selectDevice(id) {
+
+    const device = placedDevices.find(d => d.id === id);
+    if (!device) return;
+
+    if (!selectedDevice) {
+      selectedDevice = id;
+      device.element.classList.add('selected');
+
+      showStatus(
+        'Επίλεξες ' + devices[device.type].name +
+        '. Τώρα πάτησε τη συσκευή που θέλεις να συνδέσεις!'
+      );
+
+      return;
+    }
+
+    if (selectedDevice === id) {
+      device.element.classList.remove('selected');
+      selectedDevice = null;
+      showStatus('Η επιλογή ακυρώθηκε.');
+      return;
+    }
+
+    const alreadyConnected = connections.some(c =>
+      (c.from === selectedDevice && c.to === id) ||
+      (c.from === id && c.to === selectedDevice)
+    );
+
+    if (alreadyConnected) {
+      showStatus('Αυτές οι συσκευές είναι ήδη συνδεδεμένες!');
+      return;
+    }
+
+    const first = placedDevices.find(
+      d => d.id === selectedDevice
+    );
+
+    connections.push({
+      from: selectedDevice,
+      to: id
+    });
+
+    first.element.classList.remove('selected');
+    selectedDevice = null;
+
+    drawConnections();
+
+    showStatus(
+      '🔌 Δημιουργήθηκε σύνδεση μεταξύ ' +
+      devices[first.type].name + ' και ' +
+      devices[device.type].name + '!'
+    );
+  }
+
+  function drawConnections() {
+
+    const rect = canvas.getBoundingClientRect();
+
+    svg.setAttribute('viewBox',
+      '0 0 ' + rect.width + ' ' + rect.height
+    );
+
+    svg.innerHTML = '';
+
+    connections.forEach(connection => {
+
+      const a = placedDevices.find(
+        d => d.id === connection.from
+      );
+
+      const b = placedDevices.find(
+        d => d.id === connection.to
+      );
+
+      if (!a || !b) return;
+
+      const ra = a.element.getBoundingClientRect();
+      const rb = b.element.getBoundingClientRect();
+
+      const x1 = ra.left + ra.width / 2 - rect.left;
+      const y1 = ra.top + ra.height / 2 - rect.top;
+
+      const x2 = rb.left + rb.width / 2 - rect.left;
+      const y2 = rb.top + rb.height / 2 - rect.top;
+
+      const line = document.createElementNS(
+        'http://www.w3.org/2000/svg', 'line'
+      );
+
+      line.setAttribute('x1', x1);
+      line.setAttribute('y1', y1);
+      line.setAttribute('x2', x2);
+      line.setAttribute('y2', y2);
+      line.setAttribute('class', 'network-cable');
+
+      svg.appendChild(line);
+
+      [ [x1,y1], [x2,y2] ].forEach(point => {
+        const circle = document.createElementNS(
+          'http://www.w3.org/2000/svg', 'circle'
+        );
+
+        circle.setAttribute('cx', point[0]);
+        circle.setAttribute('cy', point[1]);
+        circle.setAttribute('r', 4);
+        circle.setAttribute('class', 'network-cable-dot');
+
+        svg.appendChild(circle);
+      });
+
+    });
+  }
+
+  /* DRAG & DROP */
+
+  palette.querySelectorAll('.palette-device').forEach(button => {
+
+    button.addEventListener('dragstart', e => {
+      if (button.disabled) {
+        e.preventDefault();
+        return;
+      }
+
+      draggedType = button.dataset.type;
+
+      e.dataTransfer.setData('text/plain', draggedType);
+      e.dataTransfer.effectAllowed = 'copy';
+    });
+
+    button.addEventListener('click', () => {
+      if (button.disabled) return;
+
+      palette.querySelectorAll('.palette-device').forEach(b => {
+        b.style.outline = '';
+      });
+
+      button.style.outline = '3px solid #e29b19';
+
+      showStatus(
+        'Επίλεξες ' + devices[button.dataset.type].name +
+        '. Πάτησε σε ένα άδειο θρανίο!'
+      );
+
+      selectedDevice = null;
+      palette.dataset.selectedType = button.dataset.type;
+    });
+
+  });
+
+  document.querySelectorAll('#networkCanvas .desk-drop').forEach(desk => {
+
+    desk.addEventListener('dragover', e => {
+      e.preventDefault();
+      desk.classList.add('over');
+    });
+
+    desk.addEventListener('dragleave', () => {
+      desk.classList.remove('over');
+    });
+
+    desk.addEventListener('drop', e => {
+      e.preventDefault();
+      desk.classList.remove('over');
+
+      const type = e.dataTransfer.getData('text/plain');
+
+      if (type) {
+        createDevice(type, desk);
+        palette.dataset.selectedType = '';
+        palette.querySelectorAll('.palette-device').forEach(b => {
+          b.style.outline = '';
+        });
+      }
+    });
+
+    desk.addEventListener('click', () => {
+
+      const type = palette.dataset.selectedType;
+
+      if (!type) return;
+
+      createDevice(type, desk);
+
+      palette.dataset.selectedType = '';
+
+      palette.querySelectorAll('.palette-device').forEach(b => {
+        b.style.outline = '';
+      });
+
+    });
+
+  });
+
+  /* ΕΛΕΓΧΟΣ ΔΙΚΤΥΟΥ */
+
+  window.checkNetwork = function() {
+
+    const totalDevices = placedDevices.length;
+    const totalConnections = connections.length;
+
+    const hasRouter = placedDevices.some(
+      d => d.type === 'router'
+    );
+
+    let score = 0;
+
+    // Ένα σημείο για τουλάχιστον 3 συσκευές
+    if (totalDevices >= 3) score++;
+
+    // Ένα σημείο για την τοποθέτηση router
+    if (hasRouter) score++;
+
+    // Ένα σημείο για τουλάχιστον 2 συνδέσεις
+    if (totalConnections >= 2) score++;
+
+    // Ένα σημείο για τουλάχιστον 3 συνδέσεις
+    if (totalConnections >= 3) score++;
+
+    // Ένα σημείο για τουλάχιστον 4 συσκευές
+    if (totalDevices >= 4) score++;
+
+    // Ένα σημείο για τουλάχιστον 5 συνδέσεις
+    if (totalConnections >= 5) score++;
+
+    const feedbackElement = document.getElementById('f-a0');
+
+    if (score === 6) {
+
+      feedbackElement.textContent =
+        '🎉 ΜΠΡΑΒΟ! Δημιούργησες ένα υπέροχο δίκτυο! ' +
+        'Το δίκτυό σου έχει ' + totalDevices +
+        ' συσκευές και ' + totalConnections +
+        ' συνδέσεις. Είσαι ένας μικρός τεχνικός δικτύων!';
+
+      feedbackElement.className = 'feedback good';
+
+    } else {
+
+      feedbackElement.textContent =
+        'Έχεις συγκεντρώσει ' + score +
+        '/6 αστέρια! Έχεις τοποθετήσει ' +
+        totalDevices + ' συσκευές και έχεις δημιουργήσει ' +
+        totalConnections + ' συνδέσεις. ' +
+        'Προσπάθησε να προσθέσεις περισσότερες συσκευές ' +
+        'και καλώδια!';
+
+      feedbackElement.className = 'feedback bad';
+
+    }
+
+  };
+
+  /* ΑΚΥΡΩΣΗ ΕΠΙΛΟΓΗΣ ΣΥΝΔΕΣΗΣ */
+
+  window.cancelNetworkConnection = function() {
+
+    if (selectedDevice) {
+      const device = placedDevices.find(
+        d => d.id === selectedDevice
+      );
+
+      if (device) {
+        device.element.classList.remove('selected');
+      }
+    }
+
+    selectedDevice = null;
+    showStatus('Επίλεξε ξανά δύο συσκευές για να τις συνδέσεις.');
+  };
+
+  /* ΚΑΘΑΡΙΣΜΟΣ */
+
+  window.resetNetwork = function() {
+
+    placedDevices.forEach(d => {
+      d.desk.innerHTML =
+        '<span class="desk-hint">Τοποθέτησε συσκευή</span>';
+    });
+
+    placedDevices = [];
+    connections = [];
+    selectedDevice = null;
+    draggedType = null;
+    nextId = 1;
+
+    svg.innerHTML = '';
+
+    palette.dataset.selectedType = '';
+
+    palette.querySelectorAll('.palette-device').forEach(b => {
+      b.style.outline = '';
+    });
+
+    updatePalette();
+
+    document.getElementById('f-a0').textContent = '';
+    document.getElementById('f-a0').className = 'feedback';
+
+    showStatus('Το δίκτυο καθαρίστηκε! Ξεκίνα ξανά!');
+
+  };
+
+  window.addEventListener('resize', drawConnections);
+
+})();
+</script>
+
+
+  
 <section class="activity" id="a1">
 <h2><span class="num">1</span> Συμπλήρωσε τα κενά.</h2>
 <p class="instruction">Χρησιμοποίησε τις λέξεις από το πλαίσιο. Κάθε λέξη μπορεί να χρησιμοποιηθεί μία φορά.</p>
